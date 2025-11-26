@@ -1,0 +1,12 @@
+const express = require('express')
+const router = express.Router()
+const ctrl = require('../controllers/projectController')
+const {protect} = require('../middleware/authMiddleware')
+router.use(protect)
+router.post('/', ctrl.createProject)
+router.get('/', ctrl.listProjects)
+router.get('/:id', ctrl.getProject)
+router.post('/:id/tasks', ctrl.addTask)
+router.patch('/:id/tasks/:taskId', ctrl.updateTask)
+router.delete('/:id/tasks/:taskId', ctrl.removeTask)
+module.exports = router
